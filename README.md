@@ -63,14 +63,22 @@ explanation of the parameters.
 
 ## Code of conduct
 
-Please read the [code of conduct](./CODE_OF_CONDUCT.md) before asking for help,
-filing bug reports or contributing to this project. Thanks!
+Please read the [code of
+conduct](https://github.com/mzuther/Herkules/blob/main/CODE_OF_CONDUCT.md)
+before asking for help, filing bug reports or contributing to this project.
+Thanks!
 
-## License
+## Licensing and copyright
 
 Copyright (c) 2022-2026 [Martin Zuther](https://www.mzuther.de/)
 
 This program is free software and licensed under the terms of the [BSD 3-Clause
-License](./LICENSE.md).
+License](https://github.com/mzuther/Herkules/blob/main/LICENSE.md).
 
 **Thank you for using free software!**
+
+### Use of AI
+
+If it matters to you, none of my code for this project was written by LLMs.
+Therefore, you can use Herkules without wondering about the ethical use
+of AI-generated content (such as copyright issues).
