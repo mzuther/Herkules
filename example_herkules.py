@@ -19,6 +19,10 @@ DIRECTORIES_FIRST = True
 # contents will always be crawled, however, regardless of this setting
 INCLUDE_DIRECTORIES = False
 
+# optional: whether empty subdirectories should be included in the output;
+# only effective if subdirectories are included in the output as well
+ADD_EMPTY_DIRECTORIES = True
+
 # optional: include files and directories which are symlinks
 FOLLOW_SYMLINKS = False
 
@@ -61,6 +65,7 @@ contents = herkules_with_metadata(
     selector=SELECTOR,
     modified_since=MODIFIED_SINCE,
     relative_to_root=RELATIVE_TO_ROOT,
+    add_empty_directories=ADD_EMPTY_DIRECTORIES,
 )
 
 print()

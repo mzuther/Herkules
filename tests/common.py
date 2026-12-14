@@ -37,15 +37,21 @@ TEST_FILES = [
     'normal.txt',
 ]
 
-TEST_DIRS = [
+TEST_DIRS_NO_EMPTY = [
     '.hiddendir',
     '.hiddendir.ext',
     'dir.ext',
     'directory',
-    'duet',
-    'duet/deep',
-    'solo',
 ]
+
+TEST_DIRS = TEST_DIRS_NO_EMPTY.copy()
+TEST_DIRS.extend(
+    [
+        'duet',
+        'duet/deep',
+        'solo',
+    ]
+)
 
 TEST_FILES_AND_DIRS = []
 

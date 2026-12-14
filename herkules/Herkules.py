@@ -62,6 +62,7 @@ class Herkules:
         selector: Types.Selector | None = None,
         modified_since: datetime.datetime | Types.ModificationTime = None,
         relative_to_root: bool = False,
+        add_empty_directories: bool = True,
     ) -> Types.EntryList:
         worker_find = HerkulesWorkerFind(
             selector=selector,
@@ -69,6 +70,7 @@ class Herkules:
             include_directories=include_directories,
             follow_symlinks=follow_symlinks,
             relative_to_root=relative_to_root,
+            add_empty_directories=add_empty_directories,
             call_stat=True,
         )
 
@@ -88,6 +90,7 @@ class Herkules:
         selector: Types.Selector | None = None,
         modified_since: datetime.datetime | Types.ModificationTime = None,
         relative_to_root: bool = False,
+        add_empty_directories: bool = True,
     ) -> Types.EntryListFlattened:
         worker_find = HerkulesWorkerFind(
             selector=selector,
@@ -95,6 +98,7 @@ class Herkules:
             include_directories=include_directories,
             follow_symlinks=follow_symlinks,
             relative_to_root=relative_to_root,
+            add_empty_directories=add_empty_directories,
             call_stat=False,
         )
 
@@ -140,6 +144,7 @@ class Herkules:
             follow_symlinks=follow_symlinks,
             selector=selector,
             relative_to_root=relative_to_root,
+            add_empty_directories=True,
         )
 
         worker_diff = HerkulesWorkerDiff()
@@ -160,6 +165,7 @@ def herkules(
     selector: Types.Selector | None = None,
     modified_since: datetime.datetime | Types.ModificationTime = None,
     relative_to_root: bool = False,
+    add_empty_directories: bool = True,
 ) -> Types.EntryListFlattened:
     herkules = Herkules()
 
@@ -171,6 +177,7 @@ def herkules(
         selector=selector,
         modified_since=modified_since,
         relative_to_root=relative_to_root,
+        add_empty_directories=add_empty_directories,
     )
 
 
@@ -182,6 +189,7 @@ def herkules_with_metadata(
     selector: Types.Selector | None = None,
     modified_since: datetime.datetime | Types.ModificationTime = None,
     relative_to_root: bool = False,
+    add_empty_directories: bool = True,
 ) -> Types.EntryList:
     herkules = Herkules()
 
@@ -193,6 +201,7 @@ def herkules_with_metadata(
         selector=selector,
         modified_since=modified_since,
         relative_to_root=relative_to_root,
+        add_empty_directories=add_empty_directories,
     )
 
 

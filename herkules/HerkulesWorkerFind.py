@@ -65,12 +65,14 @@ class HerkulesWorkerFind:
         include_directories: bool = False,
         follow_symlinks: bool = False,
         relative_to_root: bool = False,
+        add_empty_directories: bool = True,
         call_stat: bool = True,
     ) -> None:
         self.list_directories_first = list_directories_first
         self.include_directories = include_directories
         self.follow_symlinks = follow_symlinks
         self.relative_to_root = relative_to_root
+        self.add_empty_directories = add_empty_directories
 
         self.call_stat = call_stat
 
@@ -229,8 +231,11 @@ class HerkulesWorkerFind:
                 modified_since=modified_since,
             )
 
-            if self.include_directories:
-                found_entries.append(directory)
+            folder_contains_files = len(deep_found_entries) > 0
+
+            if self.include_directories:  # noqa: SIM102
+                if self.add_empty_directories or folder_contains_files:
+                    found_entries.append(directory)
 
             found_entries.extend(deep_found_entries)
 

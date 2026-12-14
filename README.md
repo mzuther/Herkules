@@ -37,9 +37,9 @@ successfully on _Python 3.11_ and _Python 3.15_:
 ./scripts/test_with_python "cpython3.15"
 ```
 
-That being said, I strongly recommend using the latest version available
-(from your Linux distribution or [python.org](https://www.python.org/).
-Otherwise, you risk severe damage from recent security issues.
+That being said, I strongly recommend using the latest version (from your
+Linux distribution or [python.org](https://www.python.org/). Otherwise, you
+risk severe damage from recent security issues.
 
 Unless you want to test Herkules, simply import it after installing from PyPI.
 For a very simple "no-options" experience, you can also execute the included
