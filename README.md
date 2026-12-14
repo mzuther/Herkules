@@ -28,32 +28,41 @@ mileage may differ.
 
 ## Installation
 
-_Herkules is now developed using Python v3.12. Older versions of Python used to
-work and will probably still do, but you are on your own here._
-
-Unless you want to test Herkules, simply store it somewhere and import it. For
-testing, you must install it into a virtual environment. The easiest way is to
-run
+StempelWerk is currently developed in **Python 3.12**. The tests also run
+successfully on _Python 3.11_ and _Python 3.15_:
 
 ```bash
 # bash
-./scripts/bootstrap
+./scripts/test_with_python "cpython3.11"
+./scripts/test_with_python "cpython3.15"
 ```
 
-or
+That being said, I strongly recommend using the latest version available
+(from your Linux distribution or [python.org](https://www.python.org/).
+Otherwise, you risk severe damage from recent security issues.
 
-```ps1
-# PowerShell
-.\scripts\bootstrap.ps1
-```
-
-For a very simple "no-options" experience, install from PyPI and execute the
-included script:
+Unless you want to test Herkules, simply import it after installing from PyPI.
+For a very simple "no-options" experience, you can also execute the included
+script:
 
 ```bash
 # bash
 pip install herkules
 herkules "./directory/"
+```
+
+For testing, you must install Herkules into a virtual environment. The
+easiest way is to run:
+
+```bash
+# bash
+./scripts/bootstrap
+```
+or
+
+```ps1
+# PowerShell
+.\scripts\bootstrap.ps1
 ```
 
 ## Execution
