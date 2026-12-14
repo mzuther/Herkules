@@ -14,13 +14,33 @@ happens._
 
 <!--- ---------------------------------------------------------------------- -->
 
+## 1.4.0 - 2026-12-14
+
+### Security
+
+- update dependencies
+
+### Added
+
+- add option to exclude empty directories
+- add script for testing with different Python versions
+- support Python 3.15
+
+### Changed
+
+- breaking change: deprecate Python 3.10
+- breaking change: move script folder from `script` to `scripts`
+- update code of conduct
+
+<!--- ---------------------------------------------------------------------- -->
+
 ## 1.3.1 - 2026-11-05
 
 ### Changed
 
 - update dependencies
 
-### Fixed
+### Security
 
 - fix security vulnerability (`pytest`)
 
