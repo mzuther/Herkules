@@ -7,7 +7,7 @@ import pytest
 
 import herkules.HerkulesTypes as Types
 from herkules.Herkules import herkules, herkules_with_metadata
-from tests.common import TEST_FILES, TEST_FILES_AND_DIRS, TestCommon
+from tests.common import TEST_DIRS, TEST_FILES, TEST_FILES_AND_DIRS, TestCommon
 
 FIXTURE_DIR = pathlib.Path('tests') / 'beetle'
 
@@ -226,6 +226,36 @@ class TestBeetle(TestCommon):
         )
 
     @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_included_files_directories_1(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        SELECTOR = {
+            'included_file_names': [
+                '*.txt',
+            ],
+        }
+
+        actual_paths = herkules(
+            datafiles,
+            selector=SELECTOR,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        expected_files = [
+            f
+            for f in TEST_FILES_AND_DIRS
+            if f.endswith('.txt') or f in TEST_DIRS
+        ]
+
+        self.assert_herkules_relative(
+            expected_files,
+            actual_paths,
+        )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
     def test_included_files_2(
         self,
         datafiles: pathlib.Path,
@@ -247,6 +277,37 @@ class TestBeetle(TestCommon):
             f
             for f in TEST_FILES
             if f.endswith('.txt') or f.endswith('.longext')
+        ]
+
+        self.assert_herkules_relative(
+            expected_files,
+            actual_paths,
+        )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_included_files_directories_2(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        SELECTOR = {
+            'included_file_names': [
+                '*.txt',
+                '*.longext',
+            ],
+        }
+
+        actual_paths = herkules(
+            datafiles,
+            selector=SELECTOR,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        expected_files = [
+            f
+            for f in TEST_FILES_AND_DIRS
+            if f.endswith('.txt') or f.endswith('.longext') or f in TEST_DIRS
         ]
 
         self.assert_herkules_relative(
@@ -285,6 +346,38 @@ class TestBeetle(TestCommon):
         )
 
     @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_included_files_directories_3(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        SELECTOR = {
+            'included_file_names': [
+                '*.txt',
+                '*.longext',
+                '*.ext',
+            ],
+        }
+
+        actual_paths = herkules(
+            datafiles,
+            selector=SELECTOR,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        expected_files = [
+            f
+            for f in TEST_FILES_AND_DIRS
+            if f.endswith('.txt') or f.endswith('.longext') or f in TEST_DIRS
+        ]
+
+        self.assert_herkules_relative(
+            expected_files,
+            actual_paths,
+        )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
     def test_included_files_4(
         self,
         datafiles: pathlib.Path,
@@ -309,7 +402,33 @@ class TestBeetle(TestCommon):
         )
 
     @pytest.mark.datafiles(FIXTURE_DIR)
-    def test_included_files_6(
+    def test_included_files_directories_4(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        SELECTOR = {
+            'included_file_names': [
+                '*.ext',
+            ],
+        }
+
+        actual_paths = herkules(
+            datafiles,
+            selector=SELECTOR,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        expected_files = [f for f in TEST_FILES_AND_DIRS if f in TEST_DIRS]
+
+        self.assert_herkules_relative(
+            expected_files,
+            actual_paths,
+        )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_included_files_5(
         self,
         datafiles: pathlib.Path,
     ) -> None:
@@ -327,6 +446,37 @@ class TestBeetle(TestCommon):
         )
 
         expected_files = [f for f in TEST_FILES if f.endswith('normal.txt')]
+
+        self.assert_herkules_relative(
+            expected_files,
+            actual_paths,
+        )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_included_files_directories_5(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        SELECTOR = {
+            'excluded_directory_names': [],
+            'included_file_names': [
+                'norm*.*',
+            ],
+        }
+
+        actual_paths = herkules(
+            datafiles,
+            selector=SELECTOR,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        expected_files = [
+            f
+            for f in TEST_FILES_AND_DIRS
+            if f.endswith('normal.txt') or f in TEST_DIRS
+        ]
 
         self.assert_herkules_relative(
             expected_files,
