@@ -27,6 +27,10 @@ TEST_FILES = [
     'directory/multi.dot.longext',
     'directory/normal.txt',
     # ---
+    'duet/song_02.flac',
+    'duet/song_03.ogg',
+    'solo/song_01.wav',
+    # ---
     '.hidden',
     '.hidden.txt',
     'multi.dot.longext',
@@ -36,11 +40,14 @@ TEST_FILES = [
 TEST_FILES_AND_DIRS = []
 
 for entry in TEST_FILES:
-    if entry.endswith('/.hidden'):
-        TEST_FILES_AND_DIRS.append(
-            entry.removesuffix('/.hidden'),
-        )
+    # add directory
+    for filename in ['/.hidden', '/song_01.wav', '/song_02.flac']:
+        if entry.endswith(filename):
+            TEST_FILES_AND_DIRS.append(
+                entry.removesuffix(filename),
+            )
 
+    # add file
     TEST_FILES_AND_DIRS.append(entry)
 
 
