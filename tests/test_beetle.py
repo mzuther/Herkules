@@ -1254,6 +1254,7 @@ class TestBeetle(TestCommon):
 
         for entry in actual_paths_with_metadata:
             assert isinstance(entry.mtime, float)
+            assert isinstance(entry.is_directory, bool)
 
         actual_paths = [entry.path for entry in actual_paths_with_metadata]
 
@@ -1263,3 +1264,25 @@ class TestBeetle(TestCommon):
             expected_files,
             actual_paths,
         )
+
+    @pytest.mark.datafiles(FIXTURE_DIR)
+    def test_added_metadata_is_directory(
+        self,
+        datafiles: pathlib.Path,
+    ) -> None:
+        actual_paths_with_metadata = herkules_with_metadata(
+            datafiles,
+            include_directories=True,
+            directories_first=True,
+            relative_to_root=True,
+        )
+
+        for entry in actual_paths_with_metadata:
+            current_path = str(entry.path)
+            print(current_path)
+
+            actual_result = entry.is_directory
+
+            expected_result = current_path in TEST_DIRS
+
+            assert expected_result == actual_result

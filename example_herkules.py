@@ -86,6 +86,7 @@ contents[1].path.touch(exist_ok=True)
 # fake deletion of file
 deleted_file = Types.HerkulesEntry(
     path=pathlib.Path('tests/trash/~deleted.txt'),
+    is_directory=False,
     mtime=time.time(),
 )
 

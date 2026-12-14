@@ -8,6 +8,7 @@ ModificationTime = float | None
 
 class HerkulesEntryJSON(TypedDict):
     path: str
+    is_directory: bool
     mtime: float | None
 
 
@@ -18,6 +19,7 @@ class HerkulesEntryDiffJSON(HerkulesEntryJSON):
 @dataclasses.dataclass
 class HerkulesEntry:
     path: pathlib.Path
+    is_directory: bool
     mtime: ModificationTime
 
     def to_dict(
@@ -26,6 +28,7 @@ class HerkulesEntry:
         return {
             # ensure stored JSON can be loaded correctly
             'path': str(self.path),
+            'is_directory': self.is_directory,
             'mtime': self.mtime,
         }
 
@@ -39,6 +42,7 @@ class HerkulesEntryDiff(HerkulesEntry):
     ) -> HerkulesEntry:
         return HerkulesEntry(
             path=self.path,
+            is_directory=self.is_directory,
             mtime=self.mtime,
         )
 

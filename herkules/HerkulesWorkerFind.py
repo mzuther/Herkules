@@ -280,6 +280,7 @@ class HerkulesWorkerFind:
                 directories.append(
                     Types.HerkulesEntry(
                         path=current_path,
+                        is_directory=True,
                         mtime=modification_time_in_seconds,
                     )
                 )
@@ -293,6 +294,7 @@ class HerkulesWorkerFind:
                 files.append(
                     Types.HerkulesEntry(
                         path=current_path,
+                        is_directory=False,
                         mtime=modification_time_in_seconds,
                     )
                 )

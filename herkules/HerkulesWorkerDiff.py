@@ -68,6 +68,7 @@ class HerkulesWorkerDiff:
 
                 entry = Types.HerkulesEntry(
                     path=entry_original['path'],
+                    is_directory=entry_original['is_directory'],
                     mtime=entry_original['mtime'],
                 )
 
@@ -158,6 +159,7 @@ class HerkulesWorkerDiff:
                 if original_entry.mtime != actual_entry.mtime:
                     modified_entry = Types.HerkulesEntryDiff(
                         path=original_entry.path,
+                        is_directory=original_entry.is_directory,
                         mtime=original_entry.mtime,
                         mtime_diff=actual_entry.mtime - original_entry.mtime,
                     )

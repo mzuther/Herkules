@@ -124,6 +124,7 @@ class TestCommon:
         absolute_path: pathlib.Path,
         root_directory: pathlib.Path,
     ) -> Types.HerkulesEntry:
+        is_directory = absolute_path.is_dir()
         stat_result = absolute_path.stat(follow_symlinks=True)
         modification_time_in_seconds = stat_result.st_mtime_ns / 1e9
 
@@ -131,6 +132,7 @@ class TestCommon:
             path=pathlib.Path(
                 absolute_path.relative_to(root_directory),
             ),
+            is_directory=is_directory,
             mtime=modification_time_in_seconds,
         )
 
